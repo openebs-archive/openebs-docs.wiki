@@ -54,3 +54,10 @@ By this stage, all the pending PRs into the current release should be merged int
 * update the site dropdown to include previous release (website/versions.js)
 * update references from the previous release to the current release (docs/*.md)
 * update release notes for the current release (docs/releases.md)
+
+### Step 5: Merge changes from staging to master
+
+* Once all the staging PRs are merged, raise a PR from `staging` to `master`. 
+
+* After the changes are merged, verify that https://docs.openebs.io reflects the latest release changes. 
+
