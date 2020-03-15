@@ -1,0 +1,47 @@
+This page has the instructions to prepare and make a new release of OpenEBS documentation. 
+
+# Overview
+
+OpenEBS Docs always point to the latest release and content is provided from the master. The older release documentation is built from the release specific branch like v1.7.x and so forth. 
+
+The content for the upcoming release will be merged into `staging` branch. 
+
+The following steps are performed when making a new release. 
+
+### Step 1: Create a release branch for the previous release.
+
+For example, when releasing 1.8, the `master` will contain documentation for 1.7. So Create a new branch `1.7.0` from `master`
+
+### Step 2:  Setup CI for the newly created release branch. 
+
+In the release branch, edit travis.yaml to include a build instruction as below. 
+(Assuming the release branch is 1.7.0)
+```
+     - if [ "$TRAVIS_BRANCH" = "1.7.0" -a "$TRAVIS_PULL_REQUEST" = "false" ]; then export REPO=mayadataio/openebsdocsversion;
+         docker login -u "$DOCKER_USER" -p "$DOCKER_PASS" && docker build -t $REPO:$TRAVIS_BRANCH-$COMMIT . && docker push $REPO;
+       fi
+```
+
+In the release branch, modify the references to the current release with the release path. For 1.7.0 release, use the release path as `v170`.
+* Edit `website/siteConfig.js` and set `baseUrl` to the release path. 
+* Edit `website/versions.json` and set the release path. 
+* Edit all the content files under `docs` to point to the release path. Example `/docs/` should be changed to `/v170/docs`.
+
+### Step 3: Launch a portal for previous release content. 
+
+The doc website are hosted in GKE via Flux. Flux will watch for deployments under 
+
+* Create a deployment and service for release content. For 1.7.0, create `v1.7.0-docs-openebs.yaml` under https://github.com/cloudbytestorage/mayadata-cicd
+
+* Check the docker image pushed from the release by travis. https://travis-ci.org/github/openebs/openebs-docs. Fetch the image tag after the Step 2 changes are all merged. 
+
+* You can copy from the previous copy of the deployment service and update the release names and the image tag. 
+
+* Add a new path based ingress for release branch content. Edit https://github.com/cloudbytestorage/mayadata-cicd/blob/master/nginx-ingress-gke.yaml
+  Make the changes under the section:  `host: docs.openebs.io`. Add a new path like below:
+  ```
+	 - path: /v170/
+            backend:
+              serviceName: v1-7-0docs-openebs-service
+              servicePort: 80
+  ```
