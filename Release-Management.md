@@ -58,6 +58,7 @@ By this stage, all the pending PRs into the current release should be merged int
 ### Step 5: Merge changes from staging to master
 
 * Once all the staging PRs are merged, raise a PR from `staging` to `master`. 
-
 * After the changes are merged, verify that https://docs.openebs.io reflects the latest release changes. 
+* Sync commit hash between `staging` and `master` as described in https://github.com/openebs/openebs-docs/wiki/Publishing-new-changes.
+
 
