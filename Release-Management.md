@@ -46,6 +46,8 @@ The doc website are hosted in GKE via Flux. Flux will watch for deployments unde
               servicePort: 80
   ```
 
+* Once the above PRs for deployment and ingress path are merged, verify that the docs for the previous release are accessible. For 1.7.0, the docs should be available at https://docs.openebs.io/v170/docs/next/overview.html
+
 ### Step 4: Update staging with current release information. 
 
 By this stage, all the pending PRs into the current release should be merged into staging. Raise a new PR to staging that updates the information to point to the current release. This involves the following:
