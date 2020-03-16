@@ -25,7 +25,14 @@ In the release branch, edit travis.yaml to include a build instruction as below.
 In the release branch, modify the references to the current release with the release path. For 1.7.0 release, use the release path as `v170`.
 * Edit `website/siteConfig.js` and set `baseUrl` to the release path. 
 * Edit `website/versions.json` and set the release path. 
-* Edit all the content files under `docs` to point to the release path. Example `/docs/` should be changed to `/v170/docs`.
+* Edit all the content files under `docs` to point to the release path. Example `/docs/` should be changed to `/v170/docs/`.
+* Edit the overview.md to add a deprecation notice like below: 
+  ```
+  <center><p style="padding: 20px; margin: 20px 0; border-radius: 3px; background-color: #eeeeee;"><strong>
+  Documentation for OpenEBS v1.7.0 is no longer actively maintained. The version you are currently viewing is a static 
+  snapshot. Click here for the [latest](https://docs.openebs.io) version.
+  </strong></p></center>
+  ```
 
 ### Step 3: Launch a portal for previous release content. 
 
