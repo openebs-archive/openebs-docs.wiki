@@ -58,7 +58,7 @@ The doc website are hosted in GKE via Flux. Flux will watch for deployments unde
 ### Step 4: Update staging with current release information. 
 
 By this stage, all the pending PRs into the current release should be merged into staging. Raise a new PR to staging that updates the information to point to the current release. This involves the following:
-* update the site dropdown to include previous release (website/versions.js)
+* update the site dropdown to include previous release (website/versions.json)
 * update references from the previous release to the current release (docs/*.md)
 * update release notes for the current release (docs/releases.md)
 
