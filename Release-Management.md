@@ -25,7 +25,17 @@ In the release branch, edit travis.yaml to include a build instruction as below.
 In the release branch, modify the references to the current release with the release path. For 1.7.0 release, use the release path as `v170`.
 * Edit `website/siteConfig.js` and set `baseUrl` to the release path. 
 * Edit `website/versions.json` and set the release path. 
-* Edit all the content files under `docs` to point to the release path. Example `/docs/` should be changed to `/v170/docs/`.
+* Edit all the content files under `docs` to point to the release path. Example `/docs/` should be changed to `/v170/docs/`. You can use a script like this for each file. 
+  ```
+  update_doc()
+  {
+    FILE=$1
+    sed -i 's/(\/docs\//(\/v190\/docs\//' ${FILE}
+    sed -i 's/"\/docs\//"\/v190\/docs\//' ${FILE}
+    FILE=""
+  }
+  ```
+* Edit the releases.md to remove recommended release for the older release. 
 * Edit the overview.md to add a deprecation notice like below: 
   ```
   <center><p style="padding: 20px; margin: 20px 0; border-radius: 3px; background-color: #eeeeee;"><strong>
