@@ -30,6 +30,7 @@ git push
 git checkout staging
 git config --global core.editor vim
 git rebase -i master
+# If some commits are shown, drop them.
 git status
 # Will display difference in commits. 
 # Example:
