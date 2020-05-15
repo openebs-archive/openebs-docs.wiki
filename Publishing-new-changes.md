@@ -16,7 +16,8 @@ This step can be performed only by OpenEBS Docs maintainers. This step is requir
 
 ```
 git clone https://github.com/<forked-repo>/openebs-docs.git
-git add upstream https://github.com/openebs/openebs-docs.git
+cd openebs-docs
+git remote add upstream https://github.com/openebs/openebs-docs.git
 git branch 
 
 git checkout staging
