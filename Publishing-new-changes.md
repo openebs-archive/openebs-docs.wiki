@@ -18,7 +18,8 @@ This step can be performed only by OpenEBS Docs maintainers. This step is requir
 git clone https://github.com/<forked-repo>/openebs-docs.git
 cd openebs-docs
 git remote add upstream https://github.com/openebs/openebs-docs.git
-git branch 
+git branch
+git config --global core.editor vim
 
 git checkout staging
 git pull upstream staging
@@ -29,9 +30,9 @@ git pull upstream master
 git push 
 
 git checkout staging
-git config --global core.editor vim
 git rebase -i master
-# If some commits are shown, drop them.
+# If some commits are shown in the vi editor, drop them.
+# If both branches are in sync, the vi editor will show noop. 
 git status
 # Will display difference in commits. 
 # Example:
