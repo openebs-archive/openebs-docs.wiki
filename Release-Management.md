@@ -46,7 +46,7 @@ The doc website are hosted in GKE via Flux. Flux will watch for deployments unde
 
 * Create a deployment and service for release content. For 1.7.0, create `v1.7.0-docs-openebs.yaml` under https://github.com/cloudbytestorage/mayadata-cicd
 
-* Check the docker image pushed from the release by travis. https://travis-ci.org/github/openebs/openebs-docs. Fetch the image tag after the Step 2 changes are all merged. 
+* Check the docker image pushed from the release by travis. https://travis-ci.com/github/openebs/openebs-docs. Fetch the image tag after the Step 2 changes are all merged. 
 
 * You can copy from the previous copy of the deployment service and update the release names and the image tag. 
 
