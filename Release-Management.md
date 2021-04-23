@@ -14,8 +14,7 @@ For example, when releasing 1.8, the `master` will contain documentation for 1.7
 
 ### Step 2:  Setup CI for the newly created release branch. 
 
-In the release branch, edit travis.yaml to include a build instruction as below. 
-(Assuming the release branch is 1.7.0)
+In the release branch, edit travis.yaml to update the release branch builds. Replace the version `x.y.z` with release branch name. (Assuming the release branch is 1.7.0). The modified line should look like:
 ```
      - if [ "$TRAVIS_BRANCH" = "1.7.0" -a "$TRAVIS_PULL_REQUEST" = "false" ]; then export REPO=mayadataio/openebsdocsversion;
          docker login -u "$DOCKER_USER" -p "$DOCKER_PASS" && docker build -t $REPO:$TRAVIS_BRANCH-$COMMIT . && docker push $REPO;
