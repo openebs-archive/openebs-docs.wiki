@@ -18,6 +18,8 @@ git pull upstream staging
 git push
 ```
 
+If you would like to recreate local staging, you can [recreate staging](https://github.com/openebs/openebs-docs/wiki/Rebase-staging-from-upstream).
+
 ### Step 3: Create a local branch from staging
 
 ```
