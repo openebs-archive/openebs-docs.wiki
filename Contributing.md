@@ -18,7 +18,13 @@ git pull upstream staging
 git push
 ```
 
+_Note: In case you already have a fork and staging branches. Reset your staging to new staging._ 
+
+The `staging` branch is re-created after every new release. You will not be able to cleanly fetch the upstream staging branch changes into the older staging branch. You can either delete your old fork and create a new node or use the following steps to fetch the new staging branch. 
+
 If you would like to recreate local staging, you can [recreate staging](https://github.com/openebs/openebs-docs/wiki/Rebase-staging-from-upstream).
+
+
 
 ### Step 3: Create a local branch from staging
 
